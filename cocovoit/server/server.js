@@ -1,14 +1,38 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import 'dotenv/config';
+import express from 'express';
 
-import EXPRESS from 'express';
-const APP = EXPRESS();
-const PORT = process.env.PORT;
+import userRoutes from './routes/userRoutes.js';
+import trajectRoutes from './routes/trajectsRoutes.js'
 
-APP.get('/api/trajets', (req, res) => {
-    res.send()
-})
+const APP = express();
+const PORT = process.env.PORT || 3000;
+const TRAJECT_PATH = '/api/traject/';
+const USER_PATH = '/api/user/';
+
+APP.use(express.json());
+
+// Branchement des routers + préfixes
+APP.use(`${TRAJECT_PATH}`, trajectRoutes);
+APP.use(`${USER_PATH}`, userRoutes);
+
+// Aucune route ne correspond
+APP.use((req, res) => {
+    res.status(404).json({ message: 'Route introuvable' });
+});
+
+// Gestion des erreurs (toujours en dernier, avec 4 paramètres)
+// eslint-disable-next-line no-unused-vars
+APP.use((err, req, res, next) => {
+    const status = err.status || 500;
+    if (status >= 500) console.error(err);
+
+    res.status(status).json({
+        message: status >= 500 ? 'Erreur interne du serveur' : err.message,
+        errors: err.errors
+    });
+});
 
 APP.listen(PORT, () => {
     console.log(`Serveur disponible : http://localhost:${PORT}`);
 })
+

@@ -1,0 +1,72 @@
+import trajets from "../data/dataTrajects.json" with { type: "json" };
+
+const FORMAT_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/;
+
+const dateValide = (valeur) => {
+    if (typeof(valeur) !== 'string' || !FORMAT_DATE.test(valeur)) return false;
+
+    // Refuse les dates qui n'existent pas (ex : 30 février)
+    const date = new Date(`${valeur}Z`);
+    if (Number.isNaN(date.getTime())) return false;
+    return date.toISOString().slice(0, 19) === valeur;
+};
+
+export const Trajets = {
+    async findAll() {
+        return trajets;
+    },
+
+    async findById(id) {
+        return trajets.find((t) => t.id === id);
+    },
+
+    verify(data = {}) {
+        const { adresseDepart, adresseArrivee, heureDepart, heureArrivee, place } = data;
+        const errors = [];
+
+        if (typeof(adresseDepart) !== "string" || adresseDepart.trim().length === 0 || adresseDepart.length > 100)
+            errors.push("Adresse départ incorrecte");
+        if (typeof(adresseArrivee) !== "string" || adresseArrivee.trim().length === 0 || adresseArrivee.length > 100)
+            errors.push("Adresse arrivée incorrecte");
+        if (!dateValide(heureDepart))
+            errors.push("Heure départ incorrecte");
+        if (!dateValide(heureArrivee))
+            errors.push("Heure arrivée incorrecte");
+        if (dateValide(heureDepart) && dateValide(heureArrivee) && heureArrivee <= heureDepart)
+            errors.push("L'arrivée doit être après le départ");
+        if (!Number.isInteger(place) || place < 0)
+            errors.push("Nombre de places incorrect");
+
+        if (errors.length > 0) {
+            const err = new Error("Données du trajet invalides");
+            err.status = 400;
+            err.errors = errors;
+            throw err;
+        }
+
+        return { adresseDepart, adresseArrivee, heureDepart, heureArrivee, place };
+    },
+
+    async create(data) {
+        const valide = Trajets.verify(data);
+        const id = Math.max(0, ...trajets.map((t) => t.id)) + 1;
+        const trajet = { id, ...valide };
+        trajets.push(trajet);
+        return trajet;
+    },
+
+    async update(id, data) {
+        const trajet = trajets.find((t) => t.id === id);
+        if (!trajet) return null;
+        // On vérifie l'objet complet : l'existant + les modifications
+        const valide = Trajets.verify({ ...trajet, ...data });
+        return Object.assign(trajet, valide);
+    },
+
+    async remove(id) {
+        const index = trajets.findIndex((t) => t.id === id);
+        if (index === -1) return false;
+        trajets.splice(index, 1);
+        return true;
+    }
+};
