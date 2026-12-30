@@ -1,4 +1,5 @@
 import trajets from "../data/dataTrajects.json" with { type: "json" };
+import { Campus } from "./Campus.js";
 
 const FORMAT_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/;
 
@@ -21,13 +22,14 @@ export const Trajets = {
     },
 
     verify(data = {}) {
-        const { adresseDepart, adresseArrivee, heureDepart, heureArrivee, place } = data;
+        const { adresseDepart, campusArrivee, heureDepart, heureArrivee, place } = data;
         const errors = [];
 
         if (typeof(adresseDepart) !== "string" || adresseDepart.trim().length === 0 || adresseDepart.length > 100)
             errors.push("Adresse départ incorrecte");
-        if (typeof(adresseArrivee) !== "string" || adresseArrivee.trim().length === 0 || adresseArrivee.length > 100)
-            errors.push("Adresse arrivée incorrecte");
+        // La destination est le nom d'un campus (ex : "Poitiers - Futuroscope")
+        if (!Campus.existe(campusArrivee))
+            errors.push("Destination incorrecte : campus inconnu");
         if (!dateValide(heureDepart))
             errors.push("Heure départ incorrecte");
         if (!dateValide(heureArrivee))
@@ -44,7 +46,7 @@ export const Trajets = {
             throw err;
         }
 
-        return { adresseDepart, adresseArrivee, heureDepart, heureArrivee, place };
+        return { adresseDepart, campusArrivee, heureDepart, heureArrivee, place };
     },
 
     async create(data) {

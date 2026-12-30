@@ -1,0 +1,7 @@
+[
+    { "ville": "Niort", "campus": "Niort", "adresse" : "11 rue Archimède, Niort"},
+    { "ville": "Angoulême", "campus": "Angoulême", "adresse" : "553, Rte de la Croix du Milieu, Angoulême"},
+    { "ville": "Poitiers", "campus": "Poitiers - Centre ville", "adresse": "15 Rue de l'Hôtel Dieu, Poitiers"},
+    { "ville": "Poitiers", "campus": "Poitiers - Rabelais", "adresse": "95 Av. du Recteur Pineau, Poitiers"},
+    { "ville": "Poitiers", "campus": "Poitiers - Futuroscope", "adresse": "6 Bd Marie et Pierre Curie, Chasseneuil-du-Poitou"}
+]

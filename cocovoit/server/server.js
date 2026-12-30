@@ -3,17 +3,20 @@ import express from 'express';
 
 import userRoutes from './routes/userRoutes.js';
 import trajectRoutes from './routes/trajectsRoutes.js'
+import campusRoutes from './routes/campusRoutes.js';
 
 const APP = express();
 const PORT = process.env.PORT || 3000;
 const TRAJECT_PATH = '/api/traject/';
 const USER_PATH = '/api/user/';
+const CAMPUS_PATH = '/api/campus/';
 
 APP.use(express.json());
 
 // Branchement des routers + préfixes
 APP.use(`${TRAJECT_PATH}`, trajectRoutes);
 APP.use(`${USER_PATH}`, userRoutes);
+APP.use(`${CAMPUS_PATH}`, campusRoutes);
 
 // Aucune route ne correspond
 APP.use((req, res) => {
