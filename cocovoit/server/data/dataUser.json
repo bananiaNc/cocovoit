@@ -1,0 +1,12 @@
+[
+  { "id": 1,  "nom": "Martin",   "prenom": "Lucas",   "username": "lucasm",     "age": 21, "email": "lucas.martin@example.com" },
+  { "id": 2,  "nom": "Bernard",  "prenom": "Emma",    "username": "emma_b",     "age": 23, "email": "emma.bernard@example.com" },
+  { "id": 3,  "nom": "Dubois",   "prenom": "Hugo",    "username": "hugod",      "age": 20, "email": "hugo.dubois@example.com" },
+  { "id": 4,  "nom": "Thomas",   "prenom": "Léa",     "username": "lea.thomas", "age": 22, "email": "lea.thomas@example.com" },
+  { "id": 5,  "nom": "Robert",   "prenom": "Nathan",  "username": "nath_r",     "age": 25, "email": "nathan.robert@example.com" },
+  { "id": 6,  "nom": "Richard",  "prenom": "Chloé",   "username": "chloer",     "age": 19, "email": "chloe.richard@example.com" },
+  { "id": 7,  "nom": "Petit",    "prenom": "Louis",   "username": "louisp",     "age": 24, "email": "louis.petit@example.com" },
+  { "id": 8,  "nom": "Durand",   "prenom": "Manon",   "username": "manon_d",    "age": 21, "email": "manon.durand@example.com" },
+  { "id": 9,  "nom": "Leroy",    "prenom": "Gabriel", "username": "gab_leroy",  "age": 27, "email": "gabriel.leroy@example.com" },
+  { "id": 10, "nom": "Moreau",   "prenom": "Camille", "username": "camille_m",  "age": 22, "email": "camille.moreau@example.com" }
+]
