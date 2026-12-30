@@ -54,7 +54,7 @@ function Header({ pageActive }) {
         <Box
           component="a"
           href="/"
-          aria-label="cocovoit, retour à l'accueil"
+          aria-label="retour à l'accueil"
           sx={{ display: "flex" }}
         >
           {/* La marge négative compense le blanc présent dans l'image */}

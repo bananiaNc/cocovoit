@@ -8,4 +8,8 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    // Redirige les appels /api vers le serveur Express
+    proxy: { '/api': 'http://localhost:3000' },
+  },
 })
