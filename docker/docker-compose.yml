@@ -1,0 +1,62 @@
+# À lancer depuis le dossier docker/ :
+#   docker compose up --build                      -> api + frontend
+#   docker compose --profile discord up --build    -> + bot
+
+name: cocovoit
+
+services:
+  api:
+    build:
+      context: ../cocovoit/server
+      dockerfile: ../../docker/Dockerfile
+    command: ["npm", "start"]        # nodemon server.js
+    environment:
+      PORT: 3000
+      TZ: ${TZ:-Europe/Paris}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET}
+      DISCORD_REDIRECT_URI: ${DISCORD_REDIRECT_URI}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+      BOT_API_KEY: ${BOT_API_KEY}
+      GOOGLE_SHEET_ID: ${GOOGLE_SHEET_ID}
+      GOOGLE_SERVICE_ACCOUNT_FILE: /run/secrets/google-service-account.json
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../cocovoit/server:/app
+      - /app/node_modules
+      - ./secrets:/run/secrets:ro    # JSON du compte de service Google
+
+  frontend:
+    build:
+      context: ../cocovoit/client
+      dockerfile: ../../docker/Dockerfile
+    command: ["npm", "start"]        # vite
+    environment:
+      API_PROXY_TARGET: http://api:3000    # Vite redirige /api vers l'api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../cocovoit/client:/app
+      - /app/node_modules
+    depends_on:
+      - api
+
+  bot:
+    profiles: ["discord"]            # lancé seulement avec --profile discord
+    build:
+      context: ../cocovoit/bot
+      dockerfile: ../../docker/Dockerfile
+    command: ["npm", "start"]        # nodemon index.js
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      API_URL: http://api:3000
+      BOT_API_KEY: ${BOT_API_KEY}
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID}
+    volumes:
+      - ../cocovoit/bot:/app
+      - /app/node_modules
+    depends_on:
+      - api

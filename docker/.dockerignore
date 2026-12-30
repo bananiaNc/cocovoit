@@ -1,0 +1,8 @@
+# Lu automatiquement par Docker pour Dockerfile.dev (même nom + .dockerignore).
+# Évite d'envoyer node_modules et les secrets au moteur Docker pendant le build.
+node_modules
+dist
+.git
+.env
+.env.*
+*.log
