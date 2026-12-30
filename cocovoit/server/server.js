@@ -36,6 +36,9 @@ APP.use((err, req, res, next) => {
 });
 
 APP.listen(PORT, () => {
-    console.log(`Serveur disponible : http://localhost:${PORT}`);
+    console.log(`Ecoute au port : ${PORT}`);
+    console.log(`Trajets disponibles : http://localhost:${PORT}${TRAJECT_PATH}`);
+    console.log(`Campus de destination disponible : http://localhost:${PORT}${CAMPUS_PATH}`);
+    console.log(`Utilisateur disponible : http://localhost:${PORT}${USER_PATH}`);
 })
 

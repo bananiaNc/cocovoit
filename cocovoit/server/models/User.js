@@ -1,4 +1,6 @@
 import users from '../data/dataUser.json' with { type: 'json' };
+import { Trajets } from './Trajets.js';
+import { Session } from './Session.js';
 
 const FORMAT_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -53,6 +55,9 @@ export const User = {
     async remove(id) {
         const index = users.findIndex((u) => u.id === id);
         if (index === -1) return false;
+        // On supprime aussi ce qui dépend de l'utilisateur
+        await Trajets.removeByConducteur(id);
+        await Session.removeByUser(id);
         users.splice(index, 1);
         return true;
     }

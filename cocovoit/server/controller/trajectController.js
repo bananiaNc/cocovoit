@@ -1,4 +1,5 @@
 import { Trajets } from '../models/Trajets.js';
+import { User } from '../models/User.js';
 
 const introuvable = (id) => {
     const err = new Error(`Trajet ${id} introuvable`);
@@ -17,12 +18,15 @@ export const getTrajectById = async (req, res) => {
     const trajet = await Trajets.findById(id);
     if (!trajet) throw introuvable(req.params.id);
 
-    res.status(200).json(trajet);
+    const user = await User.findById(trajet.idConducteur);
+    const conducteur = user ? { prenom: user.prenom, username: user.username } : null;
+
+    res.status(200).json({ ...trajet, conducteur });
 };
 
-// POST /api/traject
+// POST /api/traject (connexion requise : req.user vient du middleware)
 export const createTraject = async (req, res) => {
-    const trajet = await Trajets.create(req.body);
+    const trajet = await Trajets.create(req.body, req.user.id);
     res.status(201).json(trajet);
 };
 

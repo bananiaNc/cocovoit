@@ -1,5 +1,6 @@
 import EXPRESS from 'express';
 import * as trajectController from '../controller/trajectController.js';
+import { connexionRequise } from '../middleware/auth.js';
 
 const ROUTER = EXPRESS.Router();
 
@@ -7,7 +8,7 @@ ROUTER.get(`/`, trajectController.getAllTrajects);
 
 ROUTER.get(`/:id`, trajectController.getTrajectById);
 
-ROUTER.post(`/`, trajectController.createTraject);
+ROUTER.post(`/`, connexionRequise, trajectController.createTraject);
 
 ROUTER.patch(`/:id`, trajectController.modifyTrajectById);
 

@@ -49,10 +49,10 @@ export const Trajets = {
         return { adresseDepart, campusArrivee, heureDepart, heureArrivee, place };
     },
 
-    async create(data) {
+    async create(data, idConducteur) {
         const valide = Trajets.verify(data);
         const id = Math.max(0, ...trajets.map((t) => t.id)) + 1;
-        const trajet = { id, ...valide };
+        const trajet = { id, idConducteur, ...valide };
         trajets.push(trajet);
         return trajet;
     },
@@ -70,5 +70,12 @@ export const Trajets = {
         if (index === -1) return false;
         trajets.splice(index, 1);
         return true;
+    },
+
+    // Supprime tous les trajets d'un conducteur
+    async removeByConducteur(idConducteur) {
+        for (let i = trajets.length - 1; i >= 0; i--) {
+            if (trajets[i].idConducteur === idConducteur) trajets.splice(i, 1);
+        }
     }
 };
