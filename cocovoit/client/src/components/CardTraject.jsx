@@ -2,14 +2,8 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
-
-// Couleurs reprises des maquettes
-const TEXTE = "#0F172A";
-const TEXTE_SECONDAIRE = "#475569";
-const BORDURE = "#E2E8F0";
-
-const POLICE_TEXTE = '"Inter", "Roboto", "Helvetica", "Arial", sans-serif';
-const POLICE_TITRE = `"Space Grotesk", ${POLICE_TEXTE}`;
+import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
+import Stack from "@mui/material/Stack";
 
 // Transforme "2026-11-23" en "Lun. 23 nov."
 function formaterDate(date) {
@@ -41,44 +35,45 @@ function CardTraject({ trajet }) {
         justifyContent: "space-between",
         gap: 2,
         p: "19px",
-        borderColor: BORDURE,
+        borderColor: "divider",
         borderRadius: "16px",
-        backgroundColor: "#FFFFFF",
       }}
     >
       <Box sx={{ minWidth: 0 }}>
         <Typography
           sx={{
-            fontFamily: POLICE_TEXTE,
             fontSize: 13,
             lineHeight: "18px",
-            letterSpacing: 0,
-            color: TEXTE_SECONDAIRE,
+            color: "text.secondary",
           }}
         >
-          {formaterDate(date)} · {heure}
+          {formaterDate(date)}  {heure}
         </Typography>
         <Typography
-          component="h3"
+          variant="h3"
           sx={{
             my: "4px",
-            fontFamily: POLICE_TITRE,
             fontSize: 19,
-            fontWeight: 700,
             lineHeight: "25px",
-            letterSpacing: 0,
-            color: TEXTE,
           }}
         >
-          {villeDepart} → {destination}
+            <Stack direction="row">
+                <Stack>
+                    {villeDepart}
+                </Stack>
+                <Stack>
+                    <ArrowRightAltIcon/>
+                </Stack>
+                <Stack>
+                    {destination}
+                </Stack>
+            </Stack>
         </Typography>
         <Typography
           sx={{
-            fontFamily: POLICE_TEXTE,
             fontSize: 14,
             lineHeight: "20px",
-            letterSpacing: 0,
-            color: TEXTE_SECONDAIRE,
+            color: "text.secondary",
           }}
         >
           avec {conducteur}
@@ -91,12 +86,10 @@ function CardTraject({ trajet }) {
           flexShrink: 0,
           height: 30,
           borderRadius: "15px",
-          fontFamily: POLICE_TEXTE,
           fontSize: 14,
           fontWeight: 600,
-          letterSpacing: 0,
-          color: presqueComplet ? "#C2410C" : "#1E3A8A",
-          backgroundColor: presqueComplet ? "#FFEDD5" : "#DBEAFE",
+          color: presqueComplet ? "secondary.main" : "primary.main",
+          backgroundColor: presqueComplet ? "secondary.light" : "primary.light",
           "& .MuiChip-label": { px: "12px" },
         }}
       />

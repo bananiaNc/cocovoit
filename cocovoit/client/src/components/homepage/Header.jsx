@@ -2,28 +2,13 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Toolbar from "@mui/material/Toolbar";
-
-// Couleurs reprises des maquettes
-const BLEU = "#1E3A8A";
-const BLEU_CLAIR = "#DBEAFE";
-const TEXTE = "#0F172A";
-const BORDURE = "#E2E8F0";
+import NavButton from "./NavButton";
 
 // Liens de navigation affichés à gauche du bouton de connexion
 const LIENS = [
   { id: "accueil", label: "Accueil", href: "/" },
   { id: "trajets", label: "Trajets", href: "/trajets" },
 ];
-
-// Style commun aux trois boutons
-const styleBouton = {
-  fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-  fontSize: 15,
-  lineHeight: 1.6,
-  letterSpacing: 0,
-  textTransform: "none",
-  whiteSpace: "nowrap",
-};
 
 /**
  * Bandeau commun à la plupart des pages.
@@ -36,9 +21,10 @@ function Header({ pageActive }) {
       position="static"
       elevation={0}
       sx={{
-        backgroundColor: "#FFFFFF",
-        color: TEXTE,
-        borderBottom: `1px solid ${BORDURE}`,
+        backgroundColor: "background.paper",
+        color: "text.primary",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
       <Toolbar
@@ -76,44 +62,17 @@ function Header({ pageActive }) {
             pb: { xs: 1.5, sm: 0 },
           }}
         >
-          {LIENS.map((lien) => {
-            const actif = lien.id === pageActive;
-            return (
-              <Button
-                key={lien.id}
-                href={lien.href}
-                aria-current={actif ? "page" : undefined}
-                sx={{
-                  ...styleBouton,
-                  px: "14px",
-                  py: "7px",
-                  borderRadius: "8px",
-                  fontWeight: actif ? 600 : 500,
-                  color: actif ? BLEU : TEXTE,
-                  backgroundColor: actif ? BLEU_CLAIR : "transparent",
-                  "&:hover": { backgroundColor: BLEU_CLAIR },
-                }}
-              >
-                {lien.label}
-              </Button>
-            );
-          })}
+          {LIENS.map((lien) => (
+            <NavButton
+              key={lien.id}
+              href={lien.href}
+              actif={lien.id === pageActive}
+            >
+              {lien.label}
+            </NavButton>
+          ))}
 
-          <Button
-            href="/connexion"
-            variant="contained"
-            disableElevation
-            sx={{
-              ...styleBouton,
-              px: "17px",
-              py: "8px",
-              borderRadius: "10px",
-              fontWeight: 600,
-              color: "#FFFFFF",
-              backgroundColor: BLEU,
-              "&:hover": { backgroundColor: "#172E6E" },
-            }}
-          >
+          <Button href="/connexion" variant="contained">
             Se connecter
           </Button>
         </Box>
