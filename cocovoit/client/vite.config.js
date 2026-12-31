@@ -10,6 +10,9 @@ export default defineConfig({
   ],
   server: {
     // Redirige les appels /api vers le serveur Express
+    host: true, // écoute sur 0.0.0.0 
+    port: 5173,
+    strictPort: true,
     proxy: { '/api': 'http://localhost:3000' },
   },
 })
