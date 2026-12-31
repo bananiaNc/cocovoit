@@ -44,6 +44,20 @@ export const User = {
         return user;
     },
 
+    // Retrouve l'utilisateur lié à ce compte Discord, ou le crée à sa première connexion
+    async connecterDiscord(profil) {
+        const { id: discordId, username, global_name, avatar } = profil;
+
+        const existant = users.find((u) => u.discordId === discordId);
+        // Le pseudo et l'avatar ont pu changer depuis la dernière connexion
+        if (existant) return Object.assign(existant, { username, avatar });
+
+        const id = Math.max(0, ...users.map((u) => u.id)) + 1;
+        const user = { id, discordId, username, prenom: global_name ?? username, avatar };
+        users.push(user);
+        return user;
+    },
+
     async update(id, data) {
         const user = users.find((u) => u.id === id);
         if (!user) return null;
