@@ -1,5 +1,6 @@
 import { Session } from '../models/Session.js';
 import { User } from '../models/User.js';
+import { COOKIE_SESSION, lireCookie } from '../utils/cookies.js';
 
 const nonConnecte = (message) => {
     const err = new Error(message);
@@ -7,13 +8,11 @@ const nonConnecte = (message) => {
     return err;
 };
 
-// Lit le token dans l'en-tête "Authorization: Bearer <token>"
-const lireToken = (req) => {
+export const lireToken = (req) => {
     const [type, token] = (req.headers.authorization ?? '').split(' ');
-    return type === 'Bearer' ? token : undefined;
+    return type === 'Bearer' ? token : lireCookie(req, COOKIE_SESSION);
 };
 
-// Bloque la requête sans session valide, sinon place l'utilisateur dans req.user
 export const connexionRequise = async (req, res, next) => {
     const token = lireToken(req);
     if (!token) throw nonConnecte('Connexion requise');

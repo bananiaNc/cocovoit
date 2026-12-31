@@ -1,11 +1,10 @@
 import { randomBytes } from 'node:crypto';
 import sessions from '../data/dataSessions.json' with { type: 'json' };
 
-// À ajuster quand la durée de validité du token sera décidée
-const DUREE_SESSION = 24 * 60 * 60 * 1000; // 24 heures
+const DUREE_SESSION = 24 * 60 * 60 * 1000;
 
 export const Session = {
-    // Crée une session avec un token impossible à deviner
+    // Crée une session
     async create(idUser) {
         const session = {
             token: randomBytes(32).toString('hex'),
@@ -19,6 +18,12 @@ export const Session = {
     // Renvoie la session si le token existe et n'a pas expiré
     async findValide(token) {
         return sessions.find((s) => s.token === token && Date.parse(s.expiration) > Date.now());
+    },
+
+    // Supprime une session : son token est refusé dès la requête suivante
+    async remove(token) {
+        const index = sessions.findIndex((s) => s.token === token);
+        if (index !== -1) sessions.splice(index, 1);
     },
 
     async removeByUser(idUser) {
