@@ -2,20 +2,33 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Toolbar from "@mui/material/Toolbar";
+import { Link } from "react-router";
+import { useAuth } from "../../context/AuthContext";
 import NavButton from "./NavButton";
+import UserMenu from "./UserMenu";
 
-// Liens de navigation affichés à gauche du bouton de connexion
+// Liens de navigation affichés à tout le monde
 const LIENS = [
   { id: "accueil", label: "Accueil", href: "/" },
   { id: "trajets", label: "Trajets", href: "/trajets" },
 ];
 
+// Lien ajouté quand l'utilisateur est connecté
+const LIEN_MODIFIER = {
+  id: "modifier",
+  label: "Modifier",
+  href: "/mes-trajets",
+};
+
 /**
  * Bandeau commun à la plupart des pages.
- * pageActive : id du lien à mettre en évidence ("accueil", "trajets"),
+ * pageActive : id du lien à mettre en évidence ("accueil", "trajets", "modifier"),
  * à ne pas renseigner si aucun lien ne correspond à la page.
  */
 function Header({ pageActive }) {
+  const { user, chargement, seDeconnecter } = useAuth();
+  const liens = user ? [...LIENS, LIEN_MODIFIER] : LIENS;
+
   return (
     <AppBar
       position="static"
@@ -38,8 +51,8 @@ function Header({ pageActive }) {
         }}
       >
         <Box
-          component="a"
-          href="/"
+          component={Link}
+          to="/"
           aria-label="retour à l'accueil"
           sx={{ display: "flex" }}
         >
@@ -58,11 +71,12 @@ function Header({ pageActive }) {
           sx={{
             display: "flex",
             alignItems: "center",
+            flexWrap: { xs: "wrap", sm: "nowrap" },
             gap: "6px",
             pb: { xs: 1.5, sm: 0 },
           }}
         >
-          {LIENS.map((lien) => (
+          {liens.map((lien) => (
             <NavButton
               key={lien.id}
               href={lien.href}
@@ -72,9 +86,13 @@ function Header({ pageActive }) {
             </NavButton>
           ))}
 
-          <Button href="/connexion" variant="contained">
-            Se connecter
-          </Button>
+          {user && <UserMenu user={user} onDeconnexion={seDeconnecter} />}
+          {/* On attend la réponse du serveur avant de proposer la connexion */}
+          {!user && !chargement && (
+            <Button component={Link} to="/connexion" variant="contained">
+              Se connecter
+            </Button>
+          )}
         </Box>
       </Toolbar>
     </AppBar>

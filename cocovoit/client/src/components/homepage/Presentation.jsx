@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import { Link } from "react-router";
 
 // Texte de présentation du site, affiché à côté des prochains trajets
 function Presentation() {
@@ -44,10 +45,20 @@ function Presentation() {
       </Typography>
 
       <Box sx={{ display: "flex", flexWrap: "wrap", gap: "12px", mt: "28px" }}>
-        <Button href="/trajets" variant="contained" size="large">
+        <Button
+          component={Link}
+          to="/trajets"
+          variant="contained"
+          size="large"
+        >
           Voir les trajets
         </Button>
-        <Button href="/mes-trajets/nouveau" variant="outlined" size="large">
+        <Button
+          component={Link}
+          to="/mes-trajets/nouveau"
+          variant="outlined"
+          size="large"
+        >
           Proposer un trajet
         </Button>
       </Box>

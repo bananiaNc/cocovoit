@@ -1,8 +1,10 @@
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CssBaseline from "@mui/material/CssBaseline";
 import Typography from "@mui/material/Typography";
+import { useSearchParams } from "react-router";
 import Header from "../components/homepage/Header";
 
 // À remplacer quand la durée de validité du token sera décidée
@@ -13,7 +15,17 @@ const DONNEES_RECUPEREES = [
   "Ton identifiant Discord, pour relier le site et le bot",
 ];
 
+// Messages associés à /connexion?erreur=..., envoyés par le serveur
+const MESSAGES_ERREUR = {
+  refus: "Tu n’as pas autorisé la connexion avec Discord.",
+  state: "La demande de connexion a expiré. Réessaie.",
+  discord: "La connexion avec Discord a échoué. Réessaie dans un instant.",
+};
+
 function Login() {
+  const [parametres] = useSearchParams();
+  const messageErreur = MESSAGES_ERREUR[parametres.get("erreur")];
+
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <CssBaseline />
@@ -51,7 +63,13 @@ function Login() {
             Discord de la promo.
           </Typography>
 
-          {/* TODO : lancer la connexion Discord au clic */}
+          {messageErreur && (
+            <Alert severity="error" sx={{ mt: "18px" }}>
+              {messageErreur}
+            </Alert>
+          )}
+
+          {/* Vrai lien, sans Link : cette adresse appartient au serveur */}
           <Button
             variant="contained"
             size="large"
@@ -61,6 +79,7 @@ function Login() {
               backgroundColor: "#4752C4",
               "&:hover": { backgroundColor: "#3C45A5" },
             }}
+            href="/api/auth/discord"
           >
             Continuer avec Discord
           </Button>

@@ -1,4 +1,5 @@
 import Button from "@mui/material/Button";
+import { Link } from "react-router";
 
 /**
  * Lien du menu de navigation.
@@ -7,7 +8,8 @@ import Button from "@mui/material/Button";
 function NavButton({ href, actif = false, children }) {
   return (
     <Button
-      href={href}
+      component={Link}
+      to={href}
       aria-current={actif ? "page" : undefined}
       sx={{
         px: "14px",
